@@ -124,8 +124,7 @@ let tick = 0;
 let ammo = 0;
 let oX = innerWidth / 2 - 60;
 let oY = -100;
-
-            
+let isInvincible = false;
 let scenegame = `
 <h1 id="health">Health: 100 | Score: 0</h1>
 
@@ -135,11 +134,11 @@ let scenegame = `
         <button type="button" id="btnRight">Right</button>
         <button type="button" id="btnUp">Up</button>
         <button type="button" id="btnDown">Down</button><div id="obstacle"></div>
-        <audio id="attackSfx" src="https://nicecat99.github.io/resource/Zombie Chase/player-damage.mp3"></audio>
 <h1 id="LOADER">Loading...</h1>
 
 `;
 Load = function(){
+    attackSfx.play();
 if(!!(typeof btnLeft)){
 btnLeft.addEventListener('touchstart',function(){
     LEFT = true;
@@ -347,14 +346,21 @@ function control(){
         }
 
     if(oX >= x-120 && oY >= y-120 && oX <= x+120 && oY <= y+120){
+        if (!isInvincible){
         hp-=0.1;
-        attackSfx.play();
+        hurtSfx();
+
+            isInvincible = true;
+            setTimeout(function(){
+                isInvincible = false;
+            }, 161);
+        }
     }
 
     
     if(eX >= x-120 && eY >= y-120 && eX <= x+120 && eY <= y+120){
         hp-=0.5;
-        attackSfx.play();
+        hurtSfx();
     }
 
     if(hp < 1){
@@ -376,19 +382,19 @@ let l;
         y = innerHeight/2 - 60;
         eX = 0;
         eY = 0;
-        setTimeout(LOADING,5000);
-        document.body.innerHTML = scenegame;
+        setTimeout(LOADING,200);
+        SCENESET.innerHTML = scenegame;
     }    
             
     function Lose(){
 if(start){
-        document.body.innerHTML='<h1 style="font-family:monospace;text-align:center;color:white;font-size:50px;">Game made by Nicecat99 (WIP)<br>Starting...</h1>';
+        SCENESET.innerHTML='<h1 style="font-family:monospace;text-align:center;color:white;font-size:50px;">Game made by Nicecat99 (WIP)<br>Starting...</h1>';
 } else {
-        document.body.innerHTML='<h1 style="font-family:monospace;text-align:center;color:white;">Trying Again...</h1>';
+        SCENESET.innerHTML='<h1 style="font-family:monospace;text-align:center;color:white;">Trying Again...</h1>';
     }
 
 
-j = setTimeout(again, 1000);
+j = setTimeout(again, 200);
     }
 
 let LOADED = false;
@@ -415,10 +421,22 @@ function Main(){
     }
 }
 
+let hurtTimeout = null;
+function hurtSfx(){
+    clearTimeout(hurtTimeout);
+        attackSfx.currentTime = 0;
+        attackSfx.muted = false;
+    const playDuration = (attackSfx.duration * 161) || 161;
+
+    hurtTimeout =  setTimeout(function(){
+        attackSfx.muted = true;
+    }, playDuration);
+}
 setInterval(Main);
         </script>
     </head>
     <body>
-<h1>LOADING FAILED</h1>
+<audio id="attackSfx" src="https://nicecat99.github.io/resource/Zombie Chase/player-damage.mp3" loop muted></audio><span id="SCENESET"></span>
+<noscript><h1>LOADING FAILED</h1></noscript>
     </body>
 </html>
