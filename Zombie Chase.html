@@ -270,15 +270,15 @@ function control(){
         hp = 100;
     }
 
-    if(tick%300 > 298) {
-        hp++;
-    }
-
     if(x > innerWidth-135){
         x = innerWidth-135;
     }
 
+if(keyPress){
     oY+=3;
+} else {
+    oY+=6;
+}
 
     if(oY > innerHeight + 200){
         oX = Math.floor(Math.random() * (innerWidth-200));
@@ -298,22 +298,56 @@ if(!keyPress){
     if(y > innerHeight-300){
         y = innerHeight-300;
     }
+
+
+        if(eX < x){
+            eX+=6;
+        }
+
+        if(eX > x){
+            eX-=6;
+        }
+
+        if(eY > y){
+            eY-=3;
+        }
+
+        if(eY < y){
+            eY+=3;
+        }
+
 }
 
     if(LEFT){
-        x-=7;
+        if(keyPress){
+            x-=7;
+        } else {
+            x-=10;
+        }
     }
 
     if(RIGHT){
-        x+=7;
+        if(keyPress){
+            x+=7;
+        } else {
+            x+=10;
+        }
     }
 
     if(UP){
-        y-=7;
+        if(keyPress){
+            y-=7;
+        } else {
+            y-=10;
+        }
     }
 
     if(DOWN){
-        y+=7;
+        if(keyPress){
+            y+=7;
+        } else {
+            y+=10;
+        }
     }
     
     if(keyPress){
@@ -349,8 +383,6 @@ if(!keyPress){
         }
 
 
-    }
-
         if(eX < x){
             eX+=4.5;
         }
@@ -367,6 +399,7 @@ if(!keyPress){
             eY+=0.5;
         }
 
+        }
     if(oX >= eX-120 && oY >= eY-120 && oX <= eX+120 && oY <= eY+120){
         eX = innerWidth + 310
         ey = -310
