@@ -293,9 +293,12 @@ function control(){
         y = 100;
     }
 
+
+if(!keyPress){
     if(y > innerHeight-300){
         y = innerHeight-300;
     }
+}
 
     if(LEFT){
         x-=7;
@@ -314,6 +317,13 @@ function control(){
     }
     
     if(keyPress){
+        btnLeft.style.display = 'none';
+        btnRight.style.display = 'none';
+        btnUp.style.display = 'none';
+        btnDown.style.display = 'none';
+    if(y > innerHeight-120){
+        y = innerHeight-120;
+    }
         if(key.a | key.ArrowLeft){
             LEFT=true;
         } else {
@@ -422,6 +432,7 @@ function LOADING(){
 }  
             
 function Main(){
+    z.style.display = 'none';
     if(start){
         lose = true;
     }
@@ -450,11 +461,20 @@ function hurtSfx(){
         attackSfx.muted = true;
     }, playDuration);
 }
-setInterval(Main);
+
+addEventListener('keydown',function(){
+    setInterval(Main);
+}, {once:true});
+
+addEventListener('touchstart',function(){
+    setInterval(Main);
+}, {once:true});
+
         </script>
     </head>
     <body>
 <audio id="attackSfx" src="https://nicecat99.github.io/resource/Zombie Chase/player-damage.mp3" loop muted></audio><span id="SCENESET"></span>
+    <h1 style="color:white;font-family:sans-serif;text-align:center;" id="z">Press on mobile or Press a key on computer to start</h1>
 <noscript><h1>LOADING FAILED</h1></noscript>
     </body>
 </html>
