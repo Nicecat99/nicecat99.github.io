@@ -46,7 +46,7 @@
 
             #btnLeft {
                 width:150px;
-                height:50px;
+                height:150px;
                 font-size:30px;
                 position:fixed;
                 left: 10px;
@@ -61,7 +61,7 @@
 
             #btnRight {
                 width:150px;
-                height:50px;
+                height:150px;
                 font-size:30px;
                 position:fixed;
                 right: 10px;
@@ -76,7 +76,7 @@
 
             #btnUp {
                 width:150px;
-                height:50px;
+                height:150px;
                 font-size:30px;
                 position:fixed;
                 left: 250px;
@@ -91,7 +91,7 @@
 
             #btnDown {
                 width:150px;
-                height:50px;
+                height:150px;
                 font-size:30px;
                 position:fixed;
                 right: 250px;
@@ -140,29 +140,46 @@ let scenegame = `
 Load = function(){
     attackSfx.play();
 if(!!(typeof btnLeft)){
-btnLeft.addEventListener('touchstart',function(){
+btnLeft.addEventListener('touchstart',function(e){
+    e.preventDefault();
     LEFT = true;
 });
 
-btnUp.addEventListener('touchstart',function(){
+btnUp.addEventListener('touchstart',function(e){
+    e.preventDefault();
     UP = true;
 });
 
-btnDown.addEventListener('touchstart',function(){
+btnDown.addEventListener('touchstart',function(e){
+    e.preventDefault();
     DOWN = true;
 });
 
-btnRight.addEventListener('touchstart',function(){
+btnRight.addEventListener('touchstart',function(e){
+    e.preventDefault();
     RIGHT = true;
 });
     
-addEventListener('touchend', function(){
+btnLeft.addEventListener('touchend', function(e){
+      e.preventDefault();
       LEFT = false;
+});
+
+btnRight.addEventListener('touchend', function(e){
+      e.preventDefault();
       RIGHT = false;
+});
+
+btnUp.addEventListener('touchend', function(e){
+      e.preventDefault();
       UP = false;
+});
+
+btnDown.addEventListener('touchend', function(e){
+      e.preventDefault();
       DOWN = false;
 });
-    
+
 btnLeft.onmousedown=function(){
     LEFT = true;
 };
@@ -195,7 +212,6 @@ let key = {};
 let hp = 100;
 let x = innerWidth/2-60;
 let y = innerHeight/2-60;
-let eDeg = 0;
 function pos(a,b){
     player.style.left = a + 'px';
     player.style.top = b + 'px';
@@ -208,11 +224,7 @@ function ePos(a,b){
        enemy.style.left = a + 'px';
        enemy.style.top = b + 'px';
 }
-
-function eDir(a){
-    enemy.style.rotate = a + 'deg';
-}
-            
+ 
 function oPos(a,b){
     obstacle.style.left = a + 'px';
     obstacle.style.top = b + 'px';
@@ -225,11 +237,7 @@ onkeydown = function(a){
 
 onkeyup = function(a){
     delete key[a.key];
-    keyPress = false;
-    LEFT = false;
-    RIGHT = false;
-    UP = false;
-    DOWN = false;
+
 };
 
 function control(){
@@ -256,10 +264,6 @@ function control(){
         health.style.display = 'none';
     }
     
-    eDeg = (x+y)/5 + 360;
-    if(tick%300 > 298){
-        ammo++;
-    }
     
     tick++;
     if(hp > 100) {
@@ -289,8 +293,8 @@ function control(){
         y = 100;
     }
 
-    if(y > innerHeight-200){
-        y = innerHeight-200;
+    if(y > innerHeight-300){
+        y = innerHeight-300;
     }
 
     if(LEFT){
@@ -312,39 +316,54 @@ function control(){
     if(keyPress){
         if(key.a | key.ArrowLeft){
             LEFT=true;
+        } else {
+            LEFT=false;
         }
 
         if(key.d | key.ArrowRight){
             RIGHT=true;
+        } else {
+            RIGHT=false;
         }
 
         if(key.w | key.ArrowUp){
             UP=true;
+        } else {
+            UP=false;
         }
 
         if(key.s | key.ArrowDown){
             DOWN=true;
+        } else {
+            DOWN=false;
         }
 
 
     }
 
         if(eX < x){
-            eX+=2;
+            eX+=4.5;
         }
 
         if(eX > x){
-            eX-=2;
+            eX-=4.5;
         }
 
         if(eY > y){
-            eY-=2;
+            eY-=0.5;
         }
 
         if(eY < y){
-            eY+=2;
+            eY+=0.5;
         }
 
+    if(oX >= eX-120 && oY >= eY-120 && oX <= eX+120 && oY <= eY+120){
+        eX = innerWidth + 310
+        ey = -310
+        hp+=3;
+        ammo++;
+    }
+    
     if(oX >= x-120 && oY >= y-120 && oX <= x+120 && oY <= y+120){
         if (!isInvincible){
         hp-=0.1;
@@ -416,7 +435,6 @@ function Main(){
         ePos(eX, eY);
         pos(x,y);
         oPos(oX, oY);
-        eDir(eDeg);
         control();
     }
 }
