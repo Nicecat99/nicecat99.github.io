@@ -18,6 +18,88 @@
                 height: 120px;
                 position: fixed;
                 display: none;
+                z-index: 2;
+            }
+
+            #player {
+                width: 120px;
+                height: 120px;
+                position: fixed;
+                display: none;
+                z-index: 1;
+            }
+
+            #health {
+                color:white;
+                text-align: center;
+                font-family:monospace;
+                font-size:40px;
+                display: none;
+                z-index: 2;
+            }
+
+            #btnLeft {
+                width:250px;
+                height:350px;
+                font-size:30px;
+                position:fixed;
+                left: 5px;
+                bottom: 10px;
+                background: blue;
+                border: 10px solid white;
+                color: white;
+                font-family: monospace;
+                cursor: pointer;
+                display: none;
+                z-index: 3;
+            }
+
+            #btnRight {
+                width:250px;
+                height:350px;
+                font-size:30px;
+                position:fixed;
+                right: 5px;
+                bottom: 10px;
+                background: blue;
+                border: 10px solid white;
+                color: white;
+                font-family: monospace;
+                cursor: pointer;
+                display: none;
+                z-index: 3;
+            }
+
+            #btnUp {
+                width:250px;
+                height:350px;
+                font-size:30px;
+                position:fixed;
+                left: 260px;
+                bottom: 10px;
+                background: blue;
+                border: 10px solid white;
+                color: white;
+                font-family: monospace;
+                cursor: pointer;
+                display: none;
+                z-index: 3;
+            }
+
+            #btnDown {
+                width:250px;
+                height:350px;
+                font-size:30px;
+                position:fixed;
+                right: 260px;
+                bottom: 10px;
+                background: blue;
+                border: 10px solid white;
+                color: white;
+                font-family: monospace;
+                cursor: pointer;
+                display: none;
+                z-index: 3;
             }
 
             #obstacle {
@@ -27,83 +109,9 @@
                 border: 10px solid white;
                 position: fixed;
                 display: none;
+                z-index: 2;
             }
-
-            #player {
-                width: 120px;
-                height: 120px;
-                position: fixed;
-                display: none;
-            }
-
-            #health {
-                color:white;
-                text-align: center;
-                font-family:monospace;
-                font-size:40px;
-                display: none;
-            }
-
-            #btnLeft {
-                width:150px;
-                height:150px;
-                font-size:30px;
-                position:fixed;
-                left: 10px;
-                bottom: 10px;
-                background: blue;
-                border: 10px solid white;
-                color: white;
-                font-family: monospace;
-                cursor: pointer;
-                display: none;
-            }
-
-            #btnRight {
-                width:150px;
-                height:150px;
-                font-size:30px;
-                position:fixed;
-                right: 10px;
-                bottom: 10px;
-                background: blue;
-                border: 10px solid white;
-                color: white;
-                font-family: monospace;
-                cursor: pointer;
-                display: none;
-            }
-
-            #btnUp {
-                width:150px;
-                height:150px;
-                font-size:30px;
-                position:fixed;
-                left: 250px;
-                bottom: 10px;
-                background: blue;
-                border: 10px solid white;
-                color: white;
-                font-family: monospace;
-                cursor: pointer;
-                display: none;
-            }
-
-            #btnDown {
-                width:150px;
-                height:150px;
-                font-size:30px;
-                position:fixed;
-                right: 250px;
-                bottom: 10px;
-                background: blue;
-                border: 10px solid white;
-                color: white;
-                font-family: monospace;
-                cursor: pointer;
-                display: none;
-            }
-
+            
             #LOADER {
                 color:white;
                 text-align: center;
@@ -295,8 +303,8 @@ if(keyPress){
 
 
 if(!keyPress){
-    if(y > innerHeight-300){
-        y = innerHeight-300;
+    if(y > innerHeight-500){
+        y = innerHeight-500;
     }
 
 
