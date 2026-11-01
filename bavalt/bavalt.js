@@ -1,7 +1,7 @@
 document.querySelector('html').innerHTML='<head></head><body></body>';
 document.querySelector('html').style.userSelect = 'none';
 document.head.innerHTML='<title>Bavalt</title><meta name="viewport" content="width=30, height=device-height, initial-scale=0.8, maximum-scale=1.0, user-scalable=no">';
-    document.body.style.background = 'rgb(60,60,60)';
+    document.body.style.background = 'black';
     document.body.innerHTML = '<h1 style = "color:white;cursor:default;font-family:sans-serif;position:fixed;top:120px;left:140px;font-size:70px;">Nicecat99</h1><div id = "logo"></div><div id = "invis"></div>';
 
         var logoX = -100;
@@ -16,7 +16,7 @@ document.head.innerHTML='<title>Bavalt</title><meta name="viewport" content="wid
         cursor.style.width = '9999px';
         cursor.style.height = '9999px';
         
-        logo.style.background = 'yellow';
+        logo.style.background = 'rgb(255,200,0)';
         logo.style.width = '100px';
         logo.style.height = '100px';
         logo.style.borderRadius = '100px';
@@ -62,7 +62,7 @@ document.head.innerHTML='<title>Bavalt</title><meta name="viewport" content="wid
         }
           
           document.body.style.color = 'white';
-          document.body.style.background = 'rgb(60, 60, 60)';
+          document.body.style.background = 'black';
           document.body.innerHTML = '<button id = "challenge">Challenge 2</button><button id = "Level-Up">Level Up</button><h1 id = "level">Level ' + localStorage.getItem('limit').length + '</h1><h1 id = "money">$' + localStorage.getItem('$').length + '</h1><button id = "cash">Challenge 1</button><button id = "htp">How To Play</button><h1 id = "menu">Select</h1><button id = "bb">Challenge 3</button>';
           with(document.getElementById('bb').style){
                 position = 'fixed';
@@ -72,7 +72,7 @@ document.head.innerHTML='<title>Bavalt</title><meta name="viewport" content="wid
                 height = '100px';
                 borderRadius = '100px';
                 border = '5.5pt solid white';
-                background = 'yellow';
+                background = 'rgb(255,200,0)';
                 color = 'white';
                 fontSize = '18px';
                 cursor = 'pointer';
@@ -92,7 +92,7 @@ document.head.innerHTML='<title>Bavalt</title><meta name="viewport" content="wid
         }
         });
 with(document.getElementById('challenge').style){
-          background = 'yellow';
+          background = 'rgb(255,200,0)';
           color = 'white';
           border = '5.5pt solid white';
           width = '100px';
@@ -123,7 +123,7 @@ with(document.getElementById('challenge').style){
           });
 
 with(document.getElementById('Level-Up').style){
-          background='yellow';
+          background='rgb(255,200,0)';
           border = '5.5pt solid white';
           width = '100px';
           height = '100px';
@@ -154,7 +154,7 @@ with(document.getElementById('Level-Up').style){
           document.getElementById('level').style.top = '-5px';
           document.getElementById('level').style.right = '10px';
           document.getElementById('htp').style.position = 'fixed';
-          document.getElementById('htp').style.background = 'yellow';
+          document.getElementById('htp').style.background = 'rgb(255,200,0)';
           document.getElementById('htp').style.color = 'white';
           document.getElementById('htp').style.fontSize = '20px';
           document.getElementById('htp').style.width = '100px';
@@ -173,7 +173,7 @@ with(document.getElementById('Level-Up').style){
           document.getElementById('cash').style.width = '100px';
           document.getElementById('cash').style.height = '100px';
           document.getElementById('cash').style.color = 'white';
-          document.getElementById('cash').style.background = 'yellow';
+          document.getElementById('cash').style.background = 'rgb(255,200,0)';
           document.getElementById('cash').style.fontSize = '18px';
           document.getElementById('cash').style.borderRadius = '100px';
           document.getElementById('cash').style.border = '5.5pt solid white';
@@ -234,11 +234,11 @@ with(document.getElementById('Level-Up').style){
             
           addEventListener('mouseup',function(){
               if(typeof document.getElementById('cash') !== 'undefined'){
-              document.getElementById('cash').style.background = 'yellow';
-              document.getElementById('htp').style.background = 'yellow';
-              document.getElementById('bb').style.background = 'yellow';
-              document.getElementById('Level-Up').style.background = 'yellow';
-              document.getElementById('challenge').style.background = 'yellow';
+              document.getElementById('cash').style.background = 'rgb(255,200,0)';
+              document.getElementById('htp').style.background = 'rgb(255,200,0)';
+              document.getElementById('bb').style.background = 'rgb(255,200,0)';
+              document.getElementById('Level-Up').style.background = 'rgb(255,200,0)';
+              document.getElementById('challenge').style.background = 'rgb(255,200,0)';
               
               }
           });
@@ -260,7 +260,7 @@ with(document.getElementById('Level-Up').style){
           
           document.body.innerHTML = '<div id = "curpos"></div><h1 id = "coord"></h1><div id = "player"></div><button id = "cleft">Left</button><button id = "cright">Right</button><button id = "cup">Up</button><button id = "cdown">Down</button><button id = "cleave">Leave</button>';
           
-          document.getElementById('player').style.background = 'yellow';
+          document.getElementById('player').style.background = 'rgb(255,200,0)';
           document.getElementById('player').style.width = '100px';
           document.getElementById('player').style.height = '100px';
           document.getElementById('player').style.borderRadius = '100px';
@@ -575,7 +575,7 @@ with(document.getElementById('Level-Up').style){
           getBall.style.width = '100px';
           getBall.style.height = '100px';
           getBall.style.border = '5.5pt solid white';
-          getBall.style.background = 'yellow';
+          getBall.style.background = 'rgb(255,200,0)';
           getBall.style.position = 'fixed';
           getBall.style.left = '0px';
           getBall.style.top = '140px';
@@ -774,7 +774,7 @@ with(document.getElementById('Level-Up').style){
             
             Ball.style.width = '50px';
             Ball.style.height = '50px';
-            Ball.style.background = 'yellow';
+            Ball.style.background = 'rgb(255,200,0)';
             Ball.style.borderRadius = '100px';
             Ball.style.border = '5.5pt solid white';
             Ball.style.position = 'fixed';
