@@ -1,17 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>test</title>
-    <meta charset="utf-8">
-  </head>
-  <body>
-    <button onclick="Z()">Install</button>
-    <script>
-      function Z(){
+<head>
+  <meta charset="UTF-8">
+  <title>Install Bavalt</title>
+  <link rel="icon" href="https://nicecat99.github.io/bavalt.ico">
+  <link rel="manifest" href="https://github.io">
+</head>
+<body>
+  <h1>test</h1>
+  <button id="install-btn">Install Bavalt</button>
+
+  <script>
+    const installBtn = document.getElementById("install-btn");
+
+    installBtn.addEventListener("click", function() {
       navigator.install({
-        manifest: "https://nicecat99.github.io"
+        manifest: "https://nicecat99.github.io/manifest.json,
+        manifestId: "https://nicecat99.github.io/bavalt"
+      })
+      .then(function() {
+        console.log("Bavalt installed!");
+      })
+      .catch(function(err) {
+        console.error("Install failed:", err);
       });
-      }
-    </script>
-  </body>
+    });
+  </script>
+</body>
 </html>
