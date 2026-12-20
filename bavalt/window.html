@@ -1,8 +1,13 @@
-<!DOCTYPE html><html><link rel="icon" href="https://nicecat99.github.io/bavalt.ico"><script src="bavalt.js"></script>
+<!DOCTYPE html><html><link rel="icon" href="https://nicecat99.github.io/bavalt.ico">
+  <script>
+    window.addEventListener("resize", function() {
+  const frameWidth = window.outerWidth - window.innerWidth;
+  const frameHeight = window.outerHeight - window.innerHeight;
+  window.resizeTo(600 + frameWidth, 400 + frameHeight);
+});
+  </script>
+  <script src="bavalt.js"></script>
 <script>
-  setInterval(function(){
-    window.resizeTo(600,400);
-  });
 </script>
 
 </html>
