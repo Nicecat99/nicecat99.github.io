@@ -309,52 +309,52 @@ if(!keyPress){
 
 
         if(eX < x){
-            eX+=6;
+            eX+=14;
         }
 
         if(eX > x){
-            eX-=6;
+            eX-=14;
         }
 
         if(eY > y){
-            eY-=3;
+            eY-=6;
         }
 
         if(eY < y){
-            eY+=3;
+            eY+=6;
         }
 
 }
 
     if(LEFT){
         if(keyPress){
-            x-=7;
+            x-=15;
         } else {
-            x-=10;
+            x-=20;
         }
     }
 
     if(RIGHT){
         if(keyPress){
-            x+=7;
+            x+=15;
         } else {
-            x+=10;
+            x+=20;
         }
     }
 
     if(UP){
         if(keyPress){
-            y-=7;
+            y-=15;
         } else {
-            y-=10;
+            y-=20;
         }
     }
 
     if(DOWN){
         if(keyPress){
-            y+=7;
+            y+=15;
         } else {
-            y+=10;
+            y+=20;
         }
     }
     
@@ -392,19 +392,19 @@ if(!keyPress){
 
 
         if(eX < x){
-            eX+=4.5;
+            eX+=11;
         }
 
         if(eX > x){
-            eX-=4.5;
+            eX-=11;
         }
 
         if(eY > y){
-            eY-=0.5;
+            eY-=3;
         }
 
         if(eY < y){
-            eY+=0.5;
+            eY+=3;
         }
 
         }
@@ -489,6 +489,7 @@ function Main(){
         oPos(oX, oY);
         control();
     }
+window.requestAnimationFrame(Main);
 }
 
 let hurtTimeout = null;
@@ -504,11 +505,11 @@ function hurtSfx(){
 }
 
 addEventListener('keydown',function(){
-    setInterval(Main);
+    Main();
 }, {once:true});
 
 addEventListener('touchstart',function(){
-    setInterval(Main);
+    Main();
 }, {once:true});
 
         </script>
