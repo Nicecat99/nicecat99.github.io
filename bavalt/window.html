@@ -1,10 +1,17 @@
 <!DOCTYPE html><html><link rel="icon" href="https://nicecat99.github.io/bavalt.ico">
   <script>
-    window.addEventListener("resize", function() {
   const frameWidth = window.outerWidth - window.innerWidth;
   const frameHeight = window.outerHeight - window.innerHeight;
+    window.addEventListener("resize", function() {
   window.resizeTo(600 + frameWidth, 400 + frameHeight);
 });
+      document.addEventListener("fullscreenchange", function() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(function() {});
+    }
+    window.resizeTo(600 + frameWidth, 400 + frameHeight);
+  });
+    
   </script>
   <script src="bavalt.js"></script>
 <script>
